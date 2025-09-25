@@ -22,14 +22,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={inter.className}>
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
-          <CartProvider>
-            {children}
-            <Toaster />
-          </CartProvider>
-        </ThemeProvider>
-      </body>
-    </html>
+  <body className={inter.className}>
+    <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
+      <CartProvider>
+        {children}
+      </CartProvider>
+      <Toaster />  {/* Thêm chỗ này để dùng toast notification */}
+    </ThemeProvider>
+  </body>
+</html>
+
   )
 }

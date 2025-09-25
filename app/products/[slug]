@@ -1,0 +1,26 @@
+import products from "@/data/products";
+import { notFound } from "next/navigation";
+
+type Props = {
+  params: { slug: string };
+};
+
+// Tạo các đường dẫn tĩnh cho build
+export async function generateStaticParams() {
+  return products.map(p => ({ slug: p.slug }));
+}
+
+export default function ProductPage({ params }: Props) {
+  const product = products.find(p => p.slug === params.slug);
+  if (!product) notFound();
+
+  return (
+    <div className="p-8">
+      <h1 className="text-2xl font-bold">{product.name}</h1>
+      <img src={product.image} alt={product.name} className="w-96 h-auto my-4" />
+      <p>{product.description}</p>
+      <p className="text-lg font-semibold">${product.price.toFixed(2)}</p>
+      {/* Nút thêm vào giỏ sẽ được thêm sau */}
+    </div>
+  );
+}
